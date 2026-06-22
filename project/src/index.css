@@ -1,0 +1,519 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-tertiary: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #94a3b8;
+    --accent-primary: #0088e6;
+    --accent-secondary: #8b5cf6;
+    --accent-cyan: #00d4ff;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --sos-red: #dc2626;
+    --glass-bg: rgba(255,255,255,0.72);
+    --glass-border: rgba(255,255,255,0.3);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #64748b;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #a78bfa;
+    --accent-cyan: #22d3ee;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --error: #f87171;
+    --sos-red: #f87171;
+    --glass-bg: rgba(15,23,42,0.72);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Accessibility: Large touch targets */
+  button, a, [role="button"] {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --glass-bg: rgba(255,255,255,0.95);
+      --glass-border: rgba(0,0,0,0.3);
+    }
+    .dark {
+      --glass-bg: rgba(0,0,0,0.95);
+      --glass-border: rgba(255,255,255,0.3);
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* App container with safe areas */
+  .app-container {
+    @apply min-h-screen w-full max-w-lg mx-auto relative pb-24;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .app-container {
+      @apply max-w-4xl pb-8;
+    }
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 40%, #a855f7 70%, #ec4899 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Glass morphism card base */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .glass-card:active {
+    transform: scale(0.98);
+  }
+
+  /* Dark mode glass card */
+  .dark .glass-card {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .dark .glass-card:hover {
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  /* Quick action card */
+  .quick-action-card {
+    @apply glass-card p-5 flex flex-col items-center justify-center gap-3 cursor-pointer;
+    min-height: 120px;
+  }
+
+  .quick-action-card .icon-wrapper {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    box-shadow: 0 4px 16px -4px rgba(0,136,230,0.4);
+  }
+
+  /* SOS Button */
+  .sos-button {
+    @apply relative flex items-center justify-center font-bold text-white;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+    border-radius: 2rem;
+    box-shadow: 0 4px 24px -4px rgba(239,68,68,0.5);
+    animation: sosPulse 2s ease-in-out infinite;
+  }
+
+  .sos-button::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 2.25rem;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    opacity: 0.3;
+    animation: sosPulse 2s ease-in-out infinite 0.5s;
+    z-index: -1;
+  }
+
+  @keyframes sosPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+    50% { transform: scale(1.02); box-shadow: 0 0 0 16px rgba(239,68,68,0); }
+  }
+
+  /* Category card for banking/healthcare */
+  .category-card {
+    @apply glass-card p-5 cursor-pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .category-card .category-icon {
+    @apply w-12 h-12 rounded-2xl flex items-center justify-center text-white flex-shrink-0;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-3 rounded-full overflow-hidden;
+    background: var(--bg-tertiary);
+  }
+
+  .progress-bar .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  }
+
+  /* Listening animation bars */
+  .listening-bars {
+    @apply flex items-end gap-1 h-8;
+  }
+
+  .listening-bars .bar {
+    @apply w-1.5 rounded-full;
+    background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-primary) 100%);
+    animation: listeningBar 1.2s ease-in-out infinite;
+  }
+
+  .listening-bars .bar:nth-child(2) { animation-delay: 0.1s; }
+  .listening-bars .bar:nth-child(3) { animation-delay: 0.2s; }
+  .listening-bars .bar:nth-child(4) { animation-delay: 0.3s; }
+  .listening-bars .bar:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes listeningBar {
+    0%, 100% { height: 20%; }
+    50% { height: 100%; }
+  }
+
+  /* Floating bottom navigation */
+  .bottom-nav {
+    @apply fixed bottom-4 left-1/2 -translate-x-1/2 z-50;
+    @apply flex items-center gap-1 px-2 py-2 rounded-3xl;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08);
+    max-width: calc(100% - 2rem);
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-2xl transition-all duration-200;
+    min-width: 64px;
+    min-height: 56px;
+  }
+
+  .bottom-nav-item.active {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: white;
+    box-shadow: 0 4px 16px -4px rgba(0,136,230,0.4);
+  }
+
+  .bottom-nav-item:not(.active) {
+    color: var(--text-tertiary);
+  }
+
+  .bottom-nav-item:not(.active):hover {
+    color: var(--text-secondary);
+    background: rgba(0,0,0,0.05);
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: white;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .dark .badge-success {
+    @apply bg-green-900 text-green-200;
+  }
+
+  /* Achievement badge */
+  .achievement-badge {
+    @apply relative flex flex-col items-center gap-2 p-4 rounded-3xl;
+    background: linear-gradient(135deg, rgba(251,191,36,0.15) 0%, rgba(245,158,11,0.15) 100%);
+    border: 1px solid rgba(251,191,36,0.3);
+  }
+
+  .achievement-badge .achievement-icon {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-2xl;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    box-shadow: 0 4px 16px -4px rgba(245,158,11,0.4);
+  }
+
+  /* Streak indicator */
+  .streak-indicator {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold;
+    background: linear-gradient(135deg, rgba(251,146,60,0.15) 0%, rgba(239,68,68,0.15) 100%);
+    color: #ea580c;
+    border: 1px solid rgba(251,146,60,0.3);
+  }
+
+  .dark .streak-indicator {
+    color: #fb923c;
+  }
+
+  /* Camera preview card */
+  .camera-preview {
+    @apply relative rounded-3xl overflow-hidden;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    aspect-ratio: 4/3;
+  }
+
+  .camera-preview .camera-overlay {
+    @apply absolute inset-0 flex items-center justify-center;
+    background: rgba(0,0,0,0.3);
+  }
+
+  /* Confidence score ring */
+  .confidence-ring {
+    @apply relative w-20 h-20 rounded-full flex items-center justify-center;
+    background: conic-gradient(var(--accent-primary) var(--confidence), var(--bg-tertiary) var(--confidence));
+  }
+
+  .confidence-ring::before {
+    content: '';
+    @apply absolute inset-2 rounded-full;
+    background: var(--bg-primary);
+  }
+
+  .confidence-ring .confidence-text {
+    @apply relative z-10 text-lg font-bold;
+    color: var(--accent-primary);
+  }
+
+  /* Emergency contact card */
+  .emergency-contact-card {
+    @apply glass-card p-4 flex items-center gap-4 cursor-pointer;
+  }
+
+  .emergency-contact-card .contact-avatar {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl font-bold flex-shrink-0;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  }
+
+  /* QR card */
+  .qr-card {
+    @apply glass-card p-8 flex flex-col items-center gap-6;
+  }
+
+  .qr-card .qr-placeholder {
+    @apply w-48 h-48 rounded-3xl flex items-center justify-center;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    border: 2px dashed var(--text-tertiary);
+  }
+
+  /* AI Copilot chat bubble */
+  .chat-bubble-user {
+    @apply rounded-3xl rounded-br-lg px-5 py-3 max-w-[80%];
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: white;
+    align-self: flex-end;
+  }
+
+  .chat-bubble-ai {
+    @apply rounded-3xl rounded-bl-lg px-5 py-3 max-w-[80%];
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    align-self: flex-start;
+  }
+
+  /* Scrollable horizontal list */
+  .horizontal-scroll {
+    @apply flex gap-4 overflow-x-auto pb-2 px-1;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .horizontal-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .section-title {
+    @apply text-lg font-bold;
+    color: var(--text-primary);
+  }
+
+  .section-action {
+    @apply text-sm font-medium;
+    color: var(--accent-primary);
+  }
+
+  /* Transaction item */
+  .transaction-item {
+    @apply glass-card p-4 flex items-center gap-4;
+  }
+
+  .transaction-item .transaction-icon {
+    @apply w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0;
+  }
+
+  /* Symptom button */
+  .symptom-button {
+    @apply px-5 py-3 rounded-2xl font-medium text-sm transition-all duration-200;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+  }
+
+  .symptom-button:hover {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: white;
+    border-color: transparent;
+  }
+
+  /* Learning card */
+  .learning-card {
+    @apply glass-card p-5 flex flex-col gap-4 cursor-pointer;
+  }
+
+  .learning-card .learning-image {
+    @apply w-full rounded-2xl overflow-hidden;
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  }
+
+  /* Doctor interaction card */
+  .doctor-card {
+    @apply glass-card p-5 flex items-start gap-4;
+  }
+
+  .doctor-card .doctor-avatar {
+    @apply w-16 h-16 rounded-3xl flex items-center justify-center text-white text-2xl flex-shrink-0;
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    box-shadow: 0 4px 16px -4px rgba(20,184,166,0.4);
+  }
+
+  /* Live location card */
+  .location-card {
+    @apply glass-card p-5;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1) 0%, rgba(99,102,241,0.1) 100%);
+  }
+
+  /* Animated gradient text */
+  .gradient-text-animated {
+    background: linear-gradient(90deg, #0ea5e9, #8b5cf6, #ec4899, #0ea5e9);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientText 4s ease infinite;
+  }
+
+  @keyframes gradientText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Ripple effect */
+  .ripple-container {
+    @apply relative overflow-hidden;
+  }
+
+  .ripple {
+    @apply absolute rounded-full pointer-events-none;
+    background: rgba(255,255,255,0.4);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+  }
+
+  @keyframes rippleEffect {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  /* Page transition */
+  .page-enter {
+    animation: pageEnter 0.3s ease-out;
+  }
+
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Card grid responsive */
+  .card-grid-2 {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid-2 {
+      @apply grid-cols-4;
+    }
+  }
+
+  .card-grid-1 {
+    @apply grid grid-cols-1 gap-4;
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid-1 {
+      @apply grid-cols-2;
+    }
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+
+  .gradient-mask-b {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+}
